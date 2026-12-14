@@ -6,7 +6,7 @@ Worker 不碰 Proton 登录（那会触发风控），只消费这段文本。
 
 用法: PROTON_USER=x PROTON_PASS=y python3 gen_proton.py <输出目录>
 """
-import asyncio, base64, hashlib, json, os, sys, time
+import asyncio, base64, hashlib, json, os, platform, re, sys, tim
 from proton.session import Session
 from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.hazmat.primitives import serialization
@@ -24,7 +24,7 @@ def latest_client_version() -> str:
 ###取官方 api-core 的最新版本号，取不到就用内置版本。
 ###也可以用环境变量 PROTON_CLIENT_VERSION 强制指定，方便出问题时手动钉版。
 	pinned = os.environ.get("PROTON_CLIENT_VERSION", "").strip()
-	if req.fullmatch(r"\d+\.\d+\.\d+", pinned):
+	if re.fullmatch(r"\d+\.\d+\.\d+", pinned):
 		return pinned
 	try:
 		req = urllib.request.Request(
