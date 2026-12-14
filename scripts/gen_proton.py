@@ -6,7 +6,8 @@ Worker 不碰 Proton 登录（那会触发风控），只消费这段文本。
 
 用法: PROTON_USER=x PROTON_PASS=y python3 gen_proton.py <输出目录>
 """
-import asyncio, base64, hashlib, json, os, platform, re, sys, tim
+import asyncio, base64, hashlib, json, os, platform, re, sys, time
+import urllib.request
 from proton.session import Session
 from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.hazmat.primitives import serialization
