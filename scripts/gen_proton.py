@@ -21,9 +21,8 @@ FALLBACK_CLIENT_VERSION = "6.3.0"
 VERSIONS_URL = ("https://raw.githubusercontent.com/ProtonVPN/python-proton-vpn-api-core/stable/versions.yml")
 
 def latest_client_version() -> str:
-"""取官方 api-core 的最新版本号，取不到就用内置版本。
-也可以用环境变量 PROTON_CLIENT_VERSION 强制指定，方便出问题时手动钉版。
-"""
+###取官方 api-core 的最新版本号，取不到就用内置版本。
+###也可以用环境变量 PROTON_CLIENT_VERSION 强制指定，方便出问题时手动钉版。
 	pinned = os.environ.get("PROTON_CLIENT_VERSION", "").strip()
 	if re.fullmatch(r"\d+\.\d+\.\d+", pinned):
 		return pinned
