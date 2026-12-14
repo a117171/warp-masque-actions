@@ -24,25 +24,26 @@ def latest_client_version() -> str:
 """取官方 api-core 的最新版本号，取不到就用内置版本。
 也可以用环境变量 PROTON_CLIENT_VERSION 强制指定，方便出问题时手动钉版。
 """
-pinned = os.environ.get("PROTON_CLIENT_VERSION", "").strip()
-if re.fullmatch(r"\d+\.\d+\.\d+", pinned):
-    return pinned
-try:
-    req = urllib.request.Request(
-        VERSIONS_URL, headers={"User-Agent": "warp-masque-actions"})
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        text = resp.read().decode("utf-8", "replace")
-    # versions.yml 第一项就是最新版，形如 "version: 6.3.0"
-    m = re.search(r"^version:\s*(\d+\.\d+\.\d+)\s*$", text, re.M)
-    if m:
-        return m.group(1)
-    print("versions.yml 里没解析到版本号，用内置版本")
-except Exception as e:
-    print(f"拉取最新客户端版本失败，用内置版本 "
-          f"{FALLBACK_CLIENT_VERSION}：{e}")
-return FALLBACK_CLIENT_VERSION
+	pinned = os.environ.get("PROTON_CLIENT_VERSION", "").strip()
+	if re.fullmatch(r"\d+\.\d+\.\d+", pinned):
+		return pinned
+	try:
+		req = urllib.request.Request(
+			VERSIONS_URL, headers={"User-Agent": "warp-masque-actions"})
+		with urllib.request.urlopen(req, timeout=10) as resp:
+			text = resp.read().decode("utf-8", "replace")
+		# versions.yml 第一项就是最新版，形如 "version: 6.3.0"
+		m = re.search(r"^version:\s*(\d+\.\d+\.\d+)\s*$", text, re.M)
+		if m:
+			return m.group(1)
+		print("versions.yml 里没解析到版本号，用内置版本")
+	except Exception as e:
+		print(f"拉取最新客户端版本失败，用内置版本 "
+			f"{FALLBACK_CLIENT_VERSION}：{e}")
+	return FALLBACK_CLIENT_VERSION
+
 def ed25519_to_wg(raw_sk: bytes) -> str:
-"""Proton 的 wg 私钥是从 Ed25519 私钥推的：SHA512 前 32 字节 + clamp。"""
+	"""Proton 的 wg 私钥是从 Ed25519 私钥推的：SHA512 前 32 字节 + clamp。"""
 	h = bytearray(hashlib.sha512(raw_sk).digest()[:32])
 	h[0] &= 248
 	h[31] &= 127
