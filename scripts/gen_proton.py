@@ -115,7 +115,7 @@ async def main():
 
 	os.makedirs(outdir, exist_ok=True)
 	# 压成一行 base64，方便整段复制粘贴，不会被换行搞乱
-		blob = base64.b64encode(
+	blob = base64.b64encode(
 		json.dumps(payload, separators=(",", ":")).encode()).decode()
 
 	with open(os.path.join(outdir, "proton-blob.txt"), "w") as f:
